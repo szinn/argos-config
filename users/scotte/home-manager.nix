@@ -107,6 +107,14 @@ in {
   programs.neovim = {
     enable = true;
     package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+    # init.lua is managed by hand (lazy.nvim). Load HM's generated config via
+    # the wrapper instead of writing ~/.config/nvim/init.lua.
+    sideloadInitLua = true;
+
+    # Keep the pre-26.05 provider defaults.
+    withRuby = true;
+    withPython3 = true;
   };
 
   services.gpg-agent = {
@@ -122,6 +130,7 @@ in {
 
   # Make cursor not tiny on HiDPI screens
   home.pointerCursor = lib.mkIf true {
+    enable = true;
     name = "Vanilla-DMZ";
     package = pkgs.vanilla-dmz;
     size = 128;
