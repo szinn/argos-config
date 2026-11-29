@@ -54,7 +54,7 @@ in {
     pkgs.htop
     pkgs.jq
     pkgs.nettools
-    pkgs.nodePackages.bash-language-server
+    pkgs.bash-language-server
     pkgs.ripgrep
     pkgs.rofi
     pkgs.rust-analyzer

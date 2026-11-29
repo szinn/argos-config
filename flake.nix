@@ -46,9 +46,6 @@
       inputs.zig.overlays.default
 
       (final: prev: rec {
-        # xrdb was removed as a top-level package; it now lives under xorg.
-        xrdb = final.xorg.xrdb;
-
         # gh CLI on stable has bugs.
         gh = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.gh;
 
