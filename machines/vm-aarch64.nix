@@ -22,6 +22,18 @@
   # default.
   programs.fuse.enable = true;
 
+  # nixos-26.11 removed fuse2, so nothing provides the `mount.fuse` helper
+  # that mount(8) needs for `fuse`/`fuse.*` filesystem types. Without it,
+  # mount passes options straight to the kernel and both mounts fail
+  # ("Unknown parameter 'umask'"). fuse3's helper handles these types.
+  environment.systemPackages = [
+    (pkgs.runCommand "mount-fuse-compat" { } ''
+      mkdir -p $out/bin
+      test -x ${lib.getBin pkgs.fuse3}/bin/mount.fuse3
+      ln -s ${lib.getBin pkgs.fuse3}/bin/mount.fuse3 $out/bin/mount.fuse
+    '')
+  ];
+
   # Share our host filesystem
   fileSystems."/host" = {
     fsType = "fuse./run/current-system/sw/bin/vmhgfs-fuse";
@@ -33,6 +45,8 @@
       "allow_other"
       "auto_unmount"
       "defaults"
+      # Don't drop into emergency mode if the share is unavailable.
+      "nofail"
     ];
   };
 }

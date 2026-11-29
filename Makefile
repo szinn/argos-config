@@ -32,6 +32,16 @@ else
 	sudo NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nixos-rebuild test --impure --flake ".#$(NIXNAME)"
 endif
 
+# Build the configuration and make it the default boot entry without
+# activating it on the running system. Use this instead of `switch` for
+# major upgrades (e.g. a NixOS release bump), then reboot.
+boot:
+ifeq ($(UNAME), Darwin)
+	@echo "boot is not supported on Darwin; use switch" && exit 1
+else
+	sudo NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nixos-rebuild boot --impure --flake ".#$(NIXNAME)"
+endif
+
 # This builds the given NixOS configuration and pushes the results to the
 # cache. This does not alter the current running system. This requires
 # cachix authentication to be configured out of band.
