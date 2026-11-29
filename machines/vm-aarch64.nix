@@ -17,6 +17,11 @@
   # This works through our custom module imported above
   virtualisation.vmware.guest.enable = true;
 
+  # Both the vmblock-fuse mount (from the vmware guest module) and the /host
+  # vmhgfs-fuse mount below need FUSE. nixos-26.11 no longer enables this by
+  # default.
+  programs.fuse.enable = true;
+
   # Share our host filesystem
   fileSystems."/host" = {
     fsType = "fuse./run/current-system/sw/bin/vmhgfs-fuse";
