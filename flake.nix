@@ -60,6 +60,12 @@
         claude-code = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.claude-code;
         # nushell = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.nushell;
 
+        # Neovim nightly renamed nvim.desktop to org.neovim.nvim.desktop, but the
+        # wrapper in nixos-26.11 still expects the old name. Use unstable's
+        # wrapper. Remove once 26.11 ships a Neovim with the new name.
+        wrapNeovimUnstable = final.callPackage
+          "${inputs.nixpkgs-unstable}/pkgs/applications/editors/neovim/wrapper.nix" { };
+
         ibus = ibus_stable;
         ibus_stable = inputs.nixpkgs.legacyPackages.${prev.stdenv.hostPlatform.system}.ibus;
         ibus_1_5_29 = inputs.nixpkgs-old-ibus.legacyPackages.${prev.stdenv.hostPlatform.system}.ibus;
