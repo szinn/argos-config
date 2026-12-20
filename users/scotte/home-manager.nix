@@ -102,6 +102,9 @@ in {
 
   programs.jujutsu = {
     enable = true;
+    # Defaults to on when Emacs is enabled, which makes HM write
+    # ~/.config/jj/config.toml. We manage that file by hand.
+    ediff = false;
   };
 
   programs.neovim = {
