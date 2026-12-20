@@ -117,6 +117,12 @@ in {
     withPython3 = true;
   };
 
+  programs.emacs = {
+    enable = true;
+    # Pure GTK build: native Wayland, so it scales properly on HiDPI.
+    package = pkgs.emacs-pgtk;
+  };
+
   services.gpg-agent = {
     enable = true;
     pinentry.package = pkgs.pinentry-tty;
