@@ -124,6 +124,9 @@ in {
     enable = true;
     # Pure GTK build: native Wayland, so it scales properly on HiDPI.
     package = pkgs.emacs-pgtk;
+    # Elisp packages are managed by our own config; only the compiled
+    # tree-sitter grammars come from Nix.
+    extraPackages = epkgs: [ epkgs.treesit-grammars.with-all-grammars ];
   };
 
   services.gpg-agent = {
