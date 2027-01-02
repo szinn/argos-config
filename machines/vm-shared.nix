@@ -36,6 +36,10 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # /boot is only 511MB and every generation with a distinct kernel/initrd
+  # takes its own space there, so cap how many are kept.
+  boot.loader.systemd-boot.configurationLimit = 3;
+
   # VMware, Parallels both only support this being 0 otherwise you see
   # "error switching console mode" on boot.
   boot.loader.systemd-boot.consoleMode = "0";
